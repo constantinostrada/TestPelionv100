@@ -1,0 +1,59 @@
+{
+  "extends": [
+    "next/core-web-vitals",
+    "plugin:@typescript-eslint/recommended",
+    "plugin:prettier/recommended"
+  ],
+  "parser": "@typescript-eslint/parser",
+  "parserOptions": {
+    "project": "./tsconfig.json"
+  },
+  "plugins": ["@typescript-eslint", "prettier"],
+  "rules": {
+    "@typescript-eslint/no-explicit-any": "error",
+    "@typescript-eslint/no-unused-vars": ["error", { "argsIgnorePattern": "^_" }],
+    "@typescript-eslint/explicit-function-return-type": "warn",
+    "@typescript-eslint/explicit-module-boundary-types": "warn",
+    "@typescript-eslint/consistent-type-imports": ["error", { "prefer": "type-imports" }],
+    "no-console": "warn",
+    "prettier/prettier": "error",
+    "import/no-restricted-paths": [
+      "error",
+      {
+        "zones": [
+          {
+            "target": "./src/domain",
+            "from": "./src/application",
+            "message": "Domain layer cannot import from application layer."
+          },
+          {
+            "target": "./src/domain",
+            "from": "./src/infrastructure",
+            "message": "Domain layer cannot import from infrastructure layer."
+          },
+          {
+            "target": "./src/domain",
+            "from": "./src/interfaces",
+            "message": "Domain layer cannot import from interfaces layer."
+          },
+          {
+            "target": "./src/application",
+            "from": "./src/infrastructure",
+            "message": "Application layer cannot import from infrastructure layer."
+          },
+          {
+            "target": "./src/application",
+            "from": "./src/interfaces",
+            "message": "Application layer cannot import from interfaces layer."
+          },
+          {
+            "target": "./src/interfaces",
+            "from": "./src/infrastructure",
+            "message": "Interfaces layer cannot import from infrastructure layer."
+          }
+        ]
+      }
+    ]
+  },
+  "ignorePatterns": ["node_modules/", ".next/", "out/", "jest.config.js"]
+}
