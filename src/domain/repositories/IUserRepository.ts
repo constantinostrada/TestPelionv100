@@ -22,6 +22,9 @@ export interface IUserRepository {
   /** Retrieve all active users. */
   findAllActive(): Promise<User[]>;
 
+  /** Count all users in the store (active and inactive). */
+  countAll(): Promise<number>;
+
   /** Remove a User from the persistence store. */
   delete(id: UniqueId): Promise<void>;
 

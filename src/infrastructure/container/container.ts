@@ -6,6 +6,7 @@ import { GetUserByIdUseCase } from '@/application/use-cases/GetUserByIdUseCase';
 import { UpdateUserUseCase } from '@/application/use-cases/UpdateUserUseCase';
 import { DeleteUserUseCase } from '@/application/use-cases/DeleteUserUseCase';
 import { ListActiveUsersUseCase } from '@/application/use-cases/ListActiveUsersUseCase';
+import { GetStatsUseCase } from '@/application/use-cases/GetStatsUseCase';
 
 /**
  * Infrastructure — Dependency Injection Container
@@ -38,6 +39,9 @@ export const makeDeleteUserUseCase = (): DeleteUserUseCase =>
 
 export const makeListActiveUsersUseCase = (): ListActiveUsersUseCase =>
   new ListActiveUsersUseCase(userRepository, logger);
+
+export const makeGetStatsUseCase = (): GetStatsUseCase =>
+  new GetStatsUseCase(userRepository, logger);
 
 // ── Exported helpers (for testing / seeding) ──────────────────────────────────
 export { idGenerator };

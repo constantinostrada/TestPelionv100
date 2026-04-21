@@ -35,6 +35,10 @@ export class InMemoryUserRepository implements IUserRepository {
     return Array.from(this.store.values()).filter((user) => user.isActive);
   }
 
+  async countAll(): Promise<number> {
+    return this.store.size;
+  }
+
   async delete(id: UniqueId): Promise<void> {
     this.store.delete(id.value);
   }
